@@ -21,7 +21,8 @@ def get_all_users(
     Requires authentication.
     """
     users = crud.get_users(db, skip=skip, limit=limit)
-    return users
+    # People waiting for approval do not appear in the list
+    return [u for u in users if u.is_approved]
 
 @router.get("/online")
 def get_online_users(current_user = Depends(auth.get_current_user)):

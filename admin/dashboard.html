@@ -238,5 +238,17 @@ tbody tr:hover { background: rgba(30,43,66,.6); }
 <!-- messages-link:end -->
 
 <a href="users.html" id="users-link" style="position:fixed;right:1rem;bottom:4.6rem;z-index:9999;display:flex;align-items:center;gap:.5rem;padding:.75rem 1.2rem;border-radius:999px;background:#111b2e;border:1px solid #10b981;color:#10b981;font-family:'Segoe UI',Tahoma,sans-serif;font-weight:800;font-size:.95rem;text-decoration:none;box-shadow:0 12px 26px -10px rgba(0,0,0,.6)">Users</a>
+
+<a href="approvals.html" id="approvals-link" style="position:fixed;left:1rem;bottom:1rem;z-index:9999;display:flex;align-items:center;gap:.5rem;padding:.75rem 1.2rem;border-radius:999px;background:#111b2e;border:1px solid #10b981;color:#10b981;font-family:'Segoe UI',Tahoma,sans-serif;font-weight:800;font-size:.95rem;text-decoration:none;box-shadow:0 12px 26px -10px rgba(0,0,0,.6)">Approvals <span id="approvals-badge" style="display:none;min-width:22px;padding:0 6px;border-radius:11px;background:#ef4444;color:#fff;font-size:.75rem;line-height:22px;text-align:center"></span></a>
+<script>
+(function () { try {
+  var t = localStorage.getItem('token');
+  if (!t || typeof API_URL === 'undefined') return;
+  fetch(API_URL + '/api/approvals/count', { headers: { Authorization: 'Bearer ' + t } })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (d) { if (d && d.pending > 0) { var b = document.getElementById('approvals-badge'); b.textContent = d.pending; b.style.display = 'inline-block'; } })
+    .catch(function () {});
+} catch (e) {} })();
+</script>
 </body>
 </html>

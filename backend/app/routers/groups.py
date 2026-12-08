@@ -173,7 +173,7 @@ async def create_group(
     if wanted:
         rows = (
             db.query(models.User.id)
-            .filter(models.User.id.in_(wanted), models.User.is_active.is_(True))
+            .filter(models.User.id.in_(wanted), models.User.is_active.is_(True), models.User.is_approved.is_(True))
             .all()
         )
         valid_ids = [r[0] for r in rows]
@@ -250,7 +250,7 @@ async def add_members(
     if wanted:
         rows = (
             db.query(models.User.id)
-            .filter(models.User.id.in_(wanted), models.User.is_active.is_(True))
+            .filter(models.User.id.in_(wanted), models.User.is_active.is_(True), models.User.is_approved.is_(True))
             .all()
         )
         valid_ids = [r[0] for r in rows]

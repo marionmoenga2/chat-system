@@ -173,7 +173,7 @@ def get_profile(
 ):
     user = (
         db.query(models.User)
-        .filter(models.User.id == user_id, models.User.is_active.is_(True))
+        .filter(models.User.id == user_id, models.User.is_active.is_(True), models.User.is_approved.is_(True))
         .first()
     )
     if not user:
